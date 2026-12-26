@@ -2,7 +2,22 @@
 
 One report over 12 million made-up orders, run on eleven setups. Every run wrote the same 20,000 rows. Region: US East (Ohio), December 2026. Prices are in [prices.json](prices.json), and every single run is in [results.jsonl](results.jsonl).
 
-Each number is the median (the middle value) of the runs in the "Runs" column. "Total per run" times 1,000 gives the figures in the article.
+## The setup
+
+| | |
+|---|---|
+| **AWS Glue** | Version 6.0, G.1X workers (1 DPU, 4 vCPU and 16 GB each), with 10 workers and with 2. One worker runs the Spark driver, the others run one executor each. |
+| **DuckDB on Fargate** | DuckDB 2.0.1 on ARM64, 4 vCPU and 16 GB. The small setup has 1 vCPU and 4 GB. |
+| **Aurora** | PostgreSQL 17.11, one Serverless v2 instance, 0.5 to 16 ACU |
+| **Data** | One year: 12,000,000 orders, 35,996,523 order items, 335,985 refunds, 20,000 restaurants. The report reads the last three months. |
+| **Size** | 4.8 GB in Aurora, indexes included. 396 MB in S3, as 37 Parquet files (zstd). |
+| **Repeats** | Three runs with S3 data, two runs with Aurora tables |
+| **Start of a run** | Aurora is idle at 0.5 ACU. For `aurora_analytics`, cold and warm cache are separate setups. |
+| **Prices** | US East (Ohio), AWS Price List API, 26 December 2026 |
+
+## Cost and time
+
+Each number is the median (the middle value) of the runs in the "Runs" column. With two runs, that is their average. "Total per run" times 1,000 gives the figures in the article.
 
 <!-- table:start -->
 | Run | Size | Runs | Work (s) | Billed (s) | Job cost | Peak ACU | Aurora cost | Total per run |
@@ -70,6 +85,8 @@ The Aurora part is the extra capacity the run caused. The script waits until Aur
 
 The minimum itself isn't in these numbers. You pay for that whether a job runs or not.
 
+Also not included: storage, S3 requests, logs, data transfer, container image storage and the network endpoints.
+
 ## Runs I threw away
 
 Six earlier Aurora runs are not in the table, because my script stopped counting too soon. Aurora rests at 2.5, 2 and 1.5 ACU for minutes on its way down.
@@ -84,6 +101,11 @@ Both versions made Aurora look cheaper than it is. The script now waits for the 
 - **A busy database.** Aurora was idle before every run. A database that already has spare capacity may add far less.
 - **Provisioned Aurora.** I only tested Serverless v2.
 - **Bigger data.** At this size, start-up time and one-minute minimums decide most of the bill.
+- **Many jobs at once, or a different file layout.** One report shape, one layout, and few repeats. Read these as orders of magnitude, not as a ranking.
+
+## rank() and row_number() are not the same
+
+The report numbers the restaurants in each city with `row_number()`, because `aurora_analytics` could not take `rank()` over in Aurora PostgreSQL 17.11. The two differ when restaurants tie on sales: `rank()` gives both the same place, `row_number()` puts one ahead, here by restaurant ID. In this data set that changes the place of 34 of the 20,000 restaurants.
 
 ## Repeat it
 
