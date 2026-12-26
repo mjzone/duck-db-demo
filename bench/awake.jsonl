@@ -1,0 +1,9 @@
+{"round": 1, "name": "aurora-sql", "report_s": 16.9, "billed_s": 60, "start": "2026-12-26T11:27:29.686000+05:30", "end": "2026-12-26T11:28:31.933000+05:30"}
+{"round": 1, "name": "duckdb-aurora-pushdown", "report_s": 11.6, "billed_s": 60, "start": "2026-12-26T11:28:37.376000+05:30", "end": "2026-12-26T11:29:31.054000+05:30"}
+{"round": 1, "name": "duckdb-aurora", "report_s": 8.93, "billed_s": 60, "start": "2026-12-26T11:29:35.033000+05:30", "end": "2026-12-26T11:30:25.130000+05:30"}
+{"round": 2, "name": "duckdb-aurora-pushdown", "report_s": 11.61, "billed_s": 60, "start": "2026-12-26T11:30:30.235000+05:30", "end": "2026-12-26T11:31:22.640000+05:30"}
+{"round": 2, "name": "duckdb-aurora", "report_s": 2.47, "billed_s": 60, "start": "2026-12-26T11:31:27.703000+05:30", "end": "2026-12-26T11:32:11.223000+05:30"}
+{"round": 2, "name": "aurora-sql", "report_s": 11.75, "billed_s": 60, "start": "2026-12-26T11:32:15.009000+05:30", "end": "2026-12-26T11:33:14.230000+05:30"}
+{"round": 3, "name": "duckdb-aurora", "report_s": 2.45, "billed_s": 60, "start": "2026-12-26T11:33:19.226000+05:30", "end": "2026-12-26T11:34:00.728000+05:30"}
+{"round": 3, "name": "aurora-sql", "report_s": 11.92, "billed_s": 60, "start": "2026-12-26T11:34:05.219000+05:30", "end": "2026-12-26T11:35:03.673000+05:30"}
+{"round": 3, "name": "duckdb-aurora-pushdown", "report_s": 11.66, "billed_s": 60, "start": "2026-12-26T11:35:11.853000+05:30", "end": "2026-12-26T11:36:16.414000+05:30"}

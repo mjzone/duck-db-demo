@@ -1,0 +1,22 @@
+{
+  "name": "duck-db-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "One report, three engines: Glue Spark, DuckDB on Fargate, and DuckDB inside Aurora PostgreSQL",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "synth": "cdk synth --quiet",
+    "deploy": "cdk deploy --outputs-file outputs.json",
+    "destroy": "cdk destroy"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "^2.279.0",
+    "constructs": "^10.4.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "aws-cdk": "^2.1031.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}
