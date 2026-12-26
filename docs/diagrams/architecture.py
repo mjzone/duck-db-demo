@@ -92,7 +92,7 @@ def inside_aurora():
     c.text(430, 168, "any files from S3?", 18, weight=700, anchor="middle")
     c.box(700, 104, 245, 118, PURPLE)
     c.text(822, 140, "DuckDB does the work", 18, weight=700, anchor="middle")
-    c.lines(822, 170, ["only the columns it needs,", "on every CPU core"], 16, MUTED, anchor="middle")
+    c.lines(822, 170, ["only the columns it needs,", "on several CPU cores"], 16, MUTED, anchor="middle")
     c.box(300, 256, 260, 74, BLUE, fill="#fff")
     c.text(430, 286, "PostgreSQL does the work", 17, weight=700, anchor="middle")
     c.text(430, 312, "row by row, as always", 16, MUTED, anchor="middle")
